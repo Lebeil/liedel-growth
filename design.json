@@ -1,0 +1,124 @@
+{
+    "project_metadata": {
+      "name": "Northhike",
+      "type": "UI Kit / Brand Identity",
+      "style": "Clean, Modern, Nature-inspired, Soft Gradients"
+    },
+    "design_tokens": {
+      "colors": {
+        "palette": {
+          "dark_charcoal": "#262C2D",
+          "off_white": "#F7F7F7",
+          "soft_blue": "#7DA9E3",
+          "white": "#FFFFFF",
+          "black": "#000000"
+        },
+        "usage": {
+          "primary_background": "#D0E1F5",
+          "card_background": "#F7F7F7",
+          "text_primary": "#262C2D",
+          "text_secondary": "#6E6E6E",
+          "accent": "#7DA9E3"
+        },
+        "gradients": {
+          "mountain_overlay": "linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.8) 100%)",
+          "blue_ambient": "linear-gradient(135deg, #7DA9E3 0%, #A4C6F0 100%)"
+        }
+      },
+      "typography": {
+        "font_family": "Plus Jakarta Sans, sans-serif",
+        "weights": {
+          "regular": 400,
+          "medium": 500,
+          "bold": 700
+        },
+        "styles": {
+          "logo": {
+            "weight": "700",
+            "letter_spacing": "-0.03em",
+            "case": "Sentence"
+          },
+          "heading_1": {
+            "size": "2rem",
+            "weight": "600",
+            "color": "#262C2D"
+          },
+          "body": {
+            "size": "1rem",
+            "color": "#6E6E6E",
+            "line_height": "1.5"
+          },
+          "stats_large": {
+            "size": "2.5rem",
+            "weight": "500",
+            "color": "#FFFFFF"
+          }
+        }
+      },
+      "shapes": {
+        "border_radius": {
+          "sm": "12px",
+          "md": "24px",
+          "lg": "32px",
+          "pill": "9999px",
+          "app_icon": "22%"
+        }
+      },
+      "effects": {
+        "shadows": {
+          "card": "0 20px 40px rgba(0,0,0,0.05)",
+          "floating_button": "0 10px 20px rgba(0,0,0,0.1)",
+          "inner": "inset 0 0 0 1px rgba(255,255,255,0.5)"
+        },
+        "blur": {
+          "glass": "backdrop-filter: blur(12px)"
+        }
+      }
+    },
+    "components": {
+      "logo_mark": {
+        "description": "Stylized 'A' forming a mountain peak with a negative space notch at the bottom.",
+        "color": "White on Blue bg, or Blue on White bg"
+      },
+      "app_icon": {
+        "shape": "Rounded square (squircle)",
+        "background": "#7DA9E3",
+        "content": "White Logo Mark"
+      },
+      "card_referral": {
+        "background": "white",
+        "radius": "lg",
+        "layout": "vertical stack",
+        "elements": [
+          {"type": "title", "content": "Refer a Friend"},
+          {"type": "text", "content": "Join our growing community of active members."},
+          {"type": "avatar_group", "count": 4, "style": "circular overlapping"},
+          {"type": "button", "style": "pill", "label": "+ Invite", "width": "full"}
+        ]
+      },
+      "card_mountain_stats": {
+        "background_image": "Snowy mountain peak",
+        "overlay": "Gradient fade at bottom",
+        "radius": "lg",
+        "content_position": "bottom",
+        "stats_grid": [
+          {"label": "Altitude", "value": "2,840m", "icon": "mountain"},
+          {"label": "Daily Hikers", "value": "345", "icon": "user"},
+          {"label": "Temperature", "value": "-12°C", "icon": "thermometer"}
+        ]
+      },
+      "buttons": {
+        "primary": {
+          "shape": "pill",
+          "bg": "white",
+          "text_color": "dark_charcoal",
+          "shadow": "soft"
+        }
+      }
+    },
+    "implementation_hints": {
+      "css_framework": "Tailwind CSS",
+      "icons": "Lucide React or Heroicons",
+      "font_source": "Google Fonts (Plus Jakarta Sans)"
+    }
+  }
