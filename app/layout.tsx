@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Northhike - Design System Demo",
-  description: "Clean, Modern, Nature-inspired UI Kit & Brand Identity for Northhike",
-  keywords: ["Northhike", "Hiking", "Mountain", "Design System", "UI Kit"],
+  title: "Growth & Code | Freelance Growth Marketer & Développeur Web3",
+  description: "Expert freelance en Growth Marketing (SEO, SEA, GEO), Développement Web (React, Next.js) et Blockchain (Solidity, DeFi). Boostez votre croissance avec une approche data-driven.",
+  keywords: ["Growth Hacker", "Freelance SEO", "Freelance SEA", "Développeur Web3", "Développeur Blockchain", "Expert DeFi", "Growth Marketing", "React Developer", "Solidity", "Next.js"],
   openGraph: {
-    title: "Northhike - Design System Demo",
-    description: "Clean, Modern, Nature-inspired UI Kit & Brand Identity",
+    title: "Growth & Code | Freelance Growth Marketer & Développeur Web3",
+    description: "Expert freelance en Growth Marketing et Développement Web3. Boostez votre croissance avec une approche data-driven.",
     type: "website",
   },
 };

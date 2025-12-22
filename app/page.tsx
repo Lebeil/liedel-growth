@@ -1,143 +1,272 @@
-import { Mountain, Users, Thermometer, Plus } from "lucide-react";
+"use client";
+
+import { TrendingUp, Users, Code, Mail, Globe } from "lucide-react";
+import Image from "next/image";
 
 /* ==========================================
-   NORTHHIKE DESIGN SYSTEM - DEMO PAGE
+   FREELANCE PORTFOLIO - GROWTH & TECH
+   Structure preserved from Northhike Design System
    ========================================== */
 
-// Logo Mark Component - Stylized 'A' forming a mountain peak
-const LogoMark = ({ className = "" }: { className?: string }) => (
+// Animated Growth Chart SVG
+const GrowthChart = () => (
   <svg
-    viewBox="0 0 60 60"
-    fill="currentColor"
-    className={className}
-    aria-label="Northhike Logo"
+    viewBox="0 0 120 40"
+    className="w-full h-full"
+    preserveAspectRatio="none"
   >
-    <path d="M30 5L5 55h15l10-20 10 20h15L30 5zm0 20l-5 10h10l-5-10z" />
+    <defs>
+      <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stopColor="#10B981" stopOpacity="0.4" />
+        <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
+      </linearGradient>
+      <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stopColor="#10B981" />
+        <stop offset="100%" stopColor="#06B6D4" />
+      </linearGradient>
+    </defs>
+
+    {/* Area fill */}
+    <path
+      d="M0 40 L0 35 Q15 32 30 28 T60 18 T90 10 T120 4 L120 40 Z"
+      fill="url(#chartGradient)"
+      className="animate-[fadeIn_1s_ease-out]"
+    />
+
+    {/* Main line */}
+    <path
+      d="M0 35 Q15 32 30 28 T60 18 T90 10 T120 4"
+      fill="none"
+      stroke="url(#lineGradient)"
+      strokeWidth="2"
+      strokeLinecap="round"
+      className="animate-[drawLine_2s_ease-out_forwards]"
+      style={{
+        strokeDasharray: 200,
+        strokeDashoffset: 200,
+      }}
+    />
+
+    {/* Glowing dot at the end */}
+    <circle cx="120" cy="4" r="3" fill="#06B6D4">
+      <animate attributeName="opacity" values="0;1" dur="2s" fill="freeze" />
+    </circle>
+    <circle cx="120" cy="4" r="6" fill="#06B6D4" opacity="0.3" className="animate-ping" />
   </svg>
 );
 
-// Header Section with Logo
+// Header Section -> HERO with Modern Animated Design
 const HeaderSection = () => (
   <section
-    aria-label="Brand Header"
-    className="relative overflow-hidden bg-soft-blue p-8 md:p-12 rounded-[32px] h-full"
+    aria-label="Introduction"
+    className="relative overflow-hidden rounded-[32px] h-full bg-[#030014]"
   >
-    {/* Corner markers */}
-    <div className="absolute top-6 left-6 text-white/40 text-xs">×</div>
-    <div className="absolute top-6 right-6 text-white/40 text-xs">×</div>
-    <div className="absolute bottom-6 left-6 text-white/40 text-xs">×</div>
-    <div className="absolute bottom-6 right-6 text-white/40 text-xs">×</div>
-
-    {/* Dashed border effect */}
-    <div className="absolute inset-12 border-2 border-dashed border-white/30 rounded-2xl pointer-events-none" />
-
-    <div className="flex items-center justify-center gap-4 py-12 md:py-16">
-      <LogoMark className="w-16 h-16 md:w-24 md:h-24 text-white" />
-      <span className="text-white text-4xl md:text-6xl font-bold tracking-tight">
-        Northhike
-      </span>
+    {/* Animated Mesh Gradient Background - contained within rounded corners */}
+    <div className="absolute inset-0 rounded-[32px] overflow-hidden">
+      {/* Main gradient orbs - positioned inside to avoid corner artifacts */}
+      <div className="absolute top-10 left-10 w-72 h-72 bg-purple-600 rounded-full filter blur-[100px] opacity-50 animate-blob" />
+      <div className="absolute top-10 right-10 w-72 h-72 bg-cyan-500 rounded-full filter blur-[100px] opacity-50 animate-blob animation-delay-2000" />
+      <div className="absolute bottom-10 left-1/4 w-72 h-72 bg-pink-500 rounded-full filter blur-[100px] opacity-40 animate-blob animation-delay-4000" />
+      <div className="absolute bottom-10 right-1/4 w-56 h-56 bg-blue-600 rounded-full filter blur-[100px] opacity-40 animate-blob animation-delay-3000" />
     </div>
-  </section>
-);
 
-// Phone Mockup Component - Realistic iPhone style
-const PhoneMockup = () => (
-  <section
-    aria-label="Phone Preview"
-    className="relative bg-[#B8D4F1] overflow-hidden rounded-[32px] h-full min-h-[288px]"
-  >
-    {/* iPhone Device */}
-    <div className="absolute -right-8 top-1/2 -translate-y-1/2 w-[280px] h-[560px] transform rotate-[8deg]">
-      {/* Phone Frame */}
-      <div className="relative w-full h-full bg-[#1a1a1a] rounded-[50px] p-3 shadow-2xl border-[3px] border-[#2a2a2a]">
-        {/* Dynamic Island */}
-        <div className="absolute top-4 left-1/2 -translate-x-1/2 w-28 h-8 bg-black rounded-full z-10" />
+    {/* Noise texture overlay - contained */}
+    <div className="absolute inset-0 rounded-[32px] overflow-hidden opacity-20 mix-blend-overlay pointer-events-none"
+      style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+      }}
+    />
 
-        {/* Screen */}
-        <div className="w-full h-full bg-gradient-to-b from-[#1c1c1e] to-[#2c2c2e] rounded-[42px] overflow-hidden">
-          {/* Status Bar */}
-          <div className="flex justify-between items-center px-8 pt-4 text-white text-sm font-medium">
-            <span>9:41</span>
-            <div className="flex items-center gap-1">
-              <div className="flex gap-[2px]">
-                <div className="w-[3px] h-2 bg-white rounded-sm" />
-                <div className="w-[3px] h-3 bg-white rounded-sm" />
-                <div className="w-[3px] h-4 bg-white rounded-sm" />
-                <div className="w-[3px] h-3 bg-white/50 rounded-sm" />
-              </div>
-              <div className="w-6 h-3 bg-white rounded-sm ml-1" />
-            </div>
+    {/* Animated grid lines - contained */}
+    <div className="absolute inset-0 rounded-[32px] overflow-hidden bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:50px_50px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_50%,black_20%,transparent_100%)] pointer-events-none" />
+
+    {/* Content - All centered */}
+    <div className="relative z-10 h-full p-6 md:p-8 flex flex-col items-center justify-center gap-6">
+
+      {/* Status badge - Top center */}
+      <div className="flex items-center gap-2 px-3 py-1.5 bg-white/5 backdrop-blur-xl rounded-full border border-white/10">
+        <span className="relative flex h-2 w-2">
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+        </span>
+        <span className="text-emerald-400 text-xs font-medium">Disponible pour missions</span>
+      </div>
+
+      {/* Main content - Centered */}
+      <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-10">
+
+        {/* Profile with glow effect */}
+        <div className="relative group shrink-0">
+          {/* Glow ring */}
+          <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 via-pink-500 to-cyan-500 rounded-3xl blur-lg opacity-75 group-hover:opacity-100 transition duration-1000 animate-gradient-xy" />
+
+          {/* Photo container */}
+          <div className="relative w-24 h-24 md:w-28 md:h-28 rounded-2xl overflow-hidden ring-2 ring-white/20">
+            <Image
+              src="/profile.jpg"
+              alt="Photo de profil"
+              width={112}
+              height={112}
+              className="w-full h-full object-cover"
+              priority
+            />
           </div>
 
-          {/* App Icons Grid */}
-          <div className="grid grid-cols-4 gap-4 p-6 pt-8">
-            {/* Northhike App */}
-            <div className="flex flex-col items-center gap-1">
-              <div className="w-14 h-14 bg-soft-blue rounded-[14px] flex items-center justify-center shadow-lg">
-                <LogoMark className="w-8 h-8 text-white" />
-              </div>
-              <span className="text-white text-[10px]">Northhike</span>
-            </div>
+          {/* Floating badge */}
+          <div className="absolute -bottom-2 -right-2 px-2 py-0.5 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full text-white text-[10px] font-bold shadow-lg shadow-purple-500/25">
+            Growth Hacker
+          </div>
+        </div>
 
-            {/* Calendar App */}
-            <div className="flex flex-col items-center gap-1">
-              <div className="w-14 h-14 bg-white rounded-[14px] flex flex-col items-center justify-center shadow-lg overflow-hidden">
-                <div className="w-full bg-red-500 text-white text-[8px] font-bold text-center py-[2px]">MON</div>
-                <span className="text-black text-xl font-light">6</span>
-              </div>
-              <span className="text-white text-[10px]">Calendar</span>
-            </div>
+        {/* Text content */}
+        <div className="text-center md:text-left">
+          <h1 className="text-3xl md:text-5xl font-black tracking-tight leading-[0.95]">
+            <span className="text-white">J&apos;accélère</span>
+            <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-cyan-400 animate-gradient-x">
+              votre croissance
+            </span>
+          </h1>
 
-            {/* Notes App */}
-            <div className="flex flex-col items-center gap-1">
-              <div className="w-14 h-14 bg-yellow-400 rounded-[14px] flex items-center justify-center shadow-lg">
-                <div className="w-8 h-8 bg-white/90 rounded" />
-              </div>
-              <span className="text-white text-[10px]">Notes</span>
-            </div>
+          <p className="text-white/50 text-xs md:text-sm mt-3 max-w-sm">
+            Expert en acquisition, conversion et développement Web3.
+          </p>
 
-            {/* Mail App */}
-            <div className="flex flex-col items-center gap-1">
-              <div className="w-14 h-14 bg-blue-500 rounded-[14px] flex items-center justify-center shadow-lg">
-                <span className="text-white text-2xl">✉</span>
-              </div>
-              <span className="text-white text-[10px]">Mail</span>
+          {/* Skill tags */}
+          <div className="flex flex-wrap gap-1.5 mt-3 justify-center md:justify-start">
+            {["SEO/SEA", "Analytics", "Web3", "DeFi", "React"].map((skill) => (
+              <span
+                key={skill}
+                className="px-2 py-0.5 text-[10px] font-medium text-white/70 bg-white/5 rounded-full border border-white/10"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Growth metrics card */}
+        <div className="hidden lg:block shrink-0">
+          <div className="px-4 py-3 bg-white/5 backdrop-blur-xl rounded-2xl border border-white/10 w-[160px]">
+            <div className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">+247%</div>
+            <span className="text-white/40 text-[9px] uppercase tracking-wider">croissance moyenne</span>
+            <div className="h-8 mt-2">
+              <GrowthChart />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Side Button */}
-      <div className="absolute right-0 top-32 w-1 h-16 bg-[#2a2a2a] rounded-l" />
-      <div className="absolute left-0 top-28 w-1 h-8 bg-[#2a2a2a] rounded-r" />
-      <div className="absolute left-0 top-40 w-1 h-12 bg-[#2a2a2a] rounded-r" />
-      <div className="absolute left-0 top-56 w-1 h-12 bg-[#2a2a2a] rounded-r" />
+      {/* Bottom stats - Centered */}
+      <div className="flex items-center justify-center gap-6 md:gap-8 pt-4 border-t border-white/5 w-full max-w-lg">
+        {[
+          { value: "50+", label: "Clients" },
+          { value: "8 ans", label: "Expérience" },
+          { value: "2M+", label: "Leads" },
+        ].map((stat) => (
+          <div key={stat.label} className="text-center">
+            <div className="text-white font-bold text-base md:text-lg">{stat.value}</div>
+            <div className="text-white/30 text-[9px] md:text-[10px] uppercase tracking-wider">{stat.label}</div>
+          </div>
+        ))}
+        <div className="flex items-center gap-1 text-white/30 text-[10px]">
+          <Globe className="w-3 h-3" />
+          <span>Paris</span>
+        </div>
+      </div>
     </div>
   </section>
 );
 
-// Color Palette Component
-const ColorPalette = () => {
-  const colors = [
-    { name: "#262C2D", bg: "bg-dark-charcoal", textColor: "text-white" },
-    { name: "#F7F7F7", bg: "bg-off-white", textColor: "text-dark-charcoal" },
-    { name: "#7DA9E3", bg: "bg-soft-blue", textColor: "text-white" },
+// Dev Section -> FULLSTACK & MOBILE SHOWCASE
+const DevShowcase = () => (
+  <section
+    aria-label="Développement Web & Mobile"
+    className="relative bg-[#0F172A] overflow-hidden rounded-[32px] h-full"
+  >
+    {/* Background gradient */}
+    <div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 via-transparent to-purple-600/10" />
+
+    {/* Grid pattern */}
+    <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:24px_24px]" />
+
+    {/* Content */}
+    <div className="relative z-10 h-full p-5 flex flex-col">
+
+      {/* Header */}
+      <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center gap-2">
+          <Code className="w-4 h-4 text-blue-400" />
+          <span className="text-white text-xs font-semibold">Fullstack Dev</span>
+        </div>
+        <div className="flex gap-1.5">
+          <div className="w-2.5 h-2.5 rounded-full bg-red-500" />
+          <div className="w-2.5 h-2.5 rounded-full bg-yellow-500" />
+          <div className="w-2.5 h-2.5 rounded-full bg-green-500" />
+        </div>
+      </div>
+
+      {/* Code Editor Mock */}
+      <div className="flex-1 bg-[#1E293B] rounded-xl p-3 font-mono text-[10px] overflow-hidden">
+        <div className="text-slate-500 mb-1">{`// App.tsx`}</div>
+        <div><span className="text-purple-400">const</span> <span className="text-blue-300">App</span> <span className="text-white">=</span> <span className="text-purple-400">()</span> <span className="text-purple-400">=&gt;</span> <span className="text-yellow-300">{"{"}</span></div>
+        <div className="pl-3"><span className="text-purple-400">return</span> <span className="text-white">(</span></div>
+        <div className="pl-6"><span className="text-emerald-400">&lt;Stack.Navigator&gt;</span></div>
+        <div className="pl-9"><span className="text-emerald-400">&lt;Screen</span> <span className="text-blue-300">name</span><span className="text-white">=</span><span className="text-orange-300">&quot;Home&quot;</span> <span className="text-emerald-400">/&gt;</span></div>
+        <div className="pl-9"><span className="text-emerald-400">&lt;Screen</span> <span className="text-blue-300">name</span><span className="text-white">=</span><span className="text-orange-300">&quot;Profile&quot;</span> <span className="text-emerald-400">/&gt;</span></div>
+        <div className="pl-6"><span className="text-emerald-400">&lt;/Stack.Navigator&gt;</span></div>
+        <div className="pl-3"><span className="text-white">)</span></div>
+        <div><span className="text-yellow-300">{"}"}</span></div>
+      </div>
+
+      {/* Tech Stack */}
+      <div className="mt-4 flex flex-wrap gap-1.5 justify-center">
+        {["React", "Next.js", "Node", "React Native", "TypeScript"].map((tech) => (
+          <span
+            key={tech}
+            className="px-2 py-1 text-[9px] font-medium bg-white/5 text-white/70 rounded-md border border-white/10"
+          >
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      {/* Floating phone indicator */}
+      <div className="absolute bottom-4 right-4 flex items-center gap-2 px-2.5 py-1.5 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full">
+        <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z" />
+        </svg>
+        <span className="text-white text-[9px] font-bold">iOS & Android</span>
+      </div>
+    </div>
+  </section>
+);
+
+// Color Palette -> SKILL PILLS (Expertise Areas)
+const SkillPalette = () => {
+  const domains = [
+    { name: "RÉFÉRENCEMENT IA", bg: "bg-blue-100", textColor: "text-blue-900", label: "SEO/SEA/GEO" },
+    { name: "AUTOMATISATION", bg: "bg-slate-800", textColor: "text-white", label: "Agent IA / n8n" },
+    { name: "BLOCKCHAIN", bg: "bg-purple-100", textColor: "text-purple-900", label: "Solidity / Web3" },
   ];
 
   return (
     <section
-      aria-label="Color Palette"
-      className="flex overflow-hidden h-32 rounded-[24px]"
+      aria-label="Domaines d'expertise"
+      className="flex overflow-hidden h-32 rounded-[24px] border border-gray-100"
     >
-      {colors.map((color) => (
+      {domains.map((domain) => (
         <div
-          key={color.name}
-          className={`flex-1 ${color.bg} flex items-center justify-center`}
+          key={domain.name}
+          className={`flex-1 ${domain.bg} flex flex-col items-center justify-center gap-2 p-2 text-center transition-all hover:flex-[1.5] duration-300 cursor-default`}
         >
+          <span className={`${domain.textColor} text-[10px] font-bold tracking-wider opacity-60`}>
+            {domain.name}
+          </span>
           <span
-            className={`${color.textColor} text-sm font-medium -rotate-90 whitespace-nowrap`}
+            className={`${domain.textColor} text-xs md:text-sm font-bold -rotate-90 md:rotate-0 whitespace-nowrap`}
           >
-            {color.name}
+            {domain.label}
           </span>
         </div>
       ))}
@@ -145,68 +274,74 @@ const ColorPalette = () => {
   );
 };
 
-// Typography Showcase Component
-const TypographyShowcase = () => (
+// Typography Showcase -> TECH STACK LIST
+const StackShowcase = () => (
   <section
-    aria-label="Typography"
-    className="bg-off-white p-6 md:p-8 rounded-[32px] shadow-card"
+    aria-label="Tech Stack"
+    className="bg-white p-6 md:p-8 rounded-[32px] shadow-sm border border-gray-100 flex flex-col justify-center h-full"
   >
-    <div className="text-soft-blue text-6xl md:text-7xl font-bold mb-4">Aa</div>
-    <h3 className="text-dark-charcoal text-xl font-semibold mb-3">
-      Plus Jakarta Sans
-    </h3>
-    <p className="text-text-secondary text-sm leading-relaxed">
-      Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll
-      <br />
-      Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv
-      <br />
-      Ww Xx Yy Zz
-    </p>
+    <div className="flex items-center gap-3 mb-4">
+      <div className="p-2 bg-blue-50 rounded-lg text-blue-600">
+        <Code size={24} />
+      </div>
+      <h3 className="text-slate-800 text-lg font-bold">Tech Stack</h3>
+    </div>
+
+    <div className="flex flex-wrap gap-2">
+      {["Next.js", "TypeScript", "Tailwind", "Solidity", "Hardhat", "Google Ads", "GA4"].map((tech) => (
+        <span key={tech} className="px-3 py-1 bg-gray-50 text-gray-600 text-xs rounded-full font-medium border border-gray-100">
+          {tech}
+        </span>
+      ))}
+    </div>
   </section>
 );
 
-// Mountain Stats Card Component
-const MountainStatsCard = () => {
+// Mountain Stats Card -> PERFORMANCE METRICS
+const StatsCard = () => {
   const stats = [
-    { icon: Mountain, label: "Altitude", value: "2,840m" },
-    { icon: Users, label: "Daily Hikers", value: "345" },
-    { icon: Thermometer, label: "Temperature", value: "-12°C" },
+    { icon: TrendingUp, label: "ROAS", value: "x4.5" },
+    { icon: Users, label: "Leads/Mo", value: "+850" },
+    { icon: Code, label: "Contracts", value: "20+" },
   ];
 
   return (
     <section
-      aria-label="Mountain Statistics"
-      className="relative overflow-hidden h-full min-h-[400px] rounded-[32px]"
+      aria-label="Key Performance Indicators"
+      className="relative overflow-hidden h-full rounded-[32px] bg-slate-900 text-white"
     >
-      {/* Background Image */}
+      {/* Background Abstract Tech Image */}
       <div
-        className="absolute inset-0 bg-cover bg-center"
+        className="absolute inset-0 bg-cover bg-center opacity-40 mix-blend-overlay"
         style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&q=80')`,
+          backgroundImage: `url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80')`,
         }}
-        role="img"
-        aria-label="Snowy mountain peak"
       />
 
       {/* Gradient Overlay */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(to bottom, transparent 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.9) 100%)",
-        }}
-      />
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent" />
 
-      {/* Stats Content */}
-      <div className="absolute bottom-0 left-0 right-0 p-6">
-        <div className="flex justify-between items-end gap-4">
+      {/* Content */}
+      <div className="absolute inset-0 p-8 flex flex-col justify-between">
+        <div>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/10 text-xs font-medium text-white/80 mb-4">
+            <Globe size={12} />
+            <span>Impact Global</span>
+          </div>
+          <h3 className="text-2xl md:text-3xl font-bold leading-tight">
+            Data-Driven <br />
+            <span className="text-blue-400">Performance</span>
+          </h3>
+        </div>
+
+        <div className="flex justify-between items-end gap-2">
           {stats.map((stat) => (
-            <div key={stat.label} className="text-center flex-1">
-              <div className="flex items-center justify-center gap-1 text-dark-charcoal/70 text-xs mb-1">
-                <stat.icon className="w-3 h-3" aria-hidden="true" />
+            <div key={stat.label} className="flex-1">
+              <div className="flex items-center gap-1 text-gray-400 text-[10px] uppercase tracking-wider mb-1">
+                <stat.icon className="w-3 h-3" />
                 <span>{stat.label}</span>
               </div>
-              <div className="text-dark-charcoal text-2xl md:text-3xl font-medium">
+              <div className="text-white text-xl md:text-2xl font-bold">
                 {stat.value}
               </div>
             </div>
@@ -217,89 +352,77 @@ const MountainStatsCard = () => {
   );
 };
 
-// Avatar Group Component
-const AvatarGroup = () => {
-  const avatars = [
-    "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop",
-    "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop",
-    "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&h=100&fit=crop",
-    "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&h=100&fit=crop",
-  ];
-
-  return (
-    <div className="flex -space-x-3 justify-center" role="group" aria-label="Community members">
-      {avatars.map((src, index) => (
-        <div
-          key={index}
-          className="w-12 h-12 rounded-full border-2 border-white overflow-hidden shadow-floating"
-        >
-          <img
-            src={src}
-            alt={`Community member ${index + 1}`}
-            className="w-full h-full object-cover"
-            loading="lazy"
-          />
-        </div>
-      ))}
-    </div>
-  );
-};
-
-// Referral Card Component
-const ReferralCard = () => (
+// Referral Card -> CONTACT / CTA
+const ContactCard = () => (
   <section
-    aria-label="Referral Program"
-    className="bg-white p-6 md:p-8 flex flex-col gap-4 rounded-[32px] shadow-card h-full"
+    aria-label="Contact Section"
+    className="bg-white p-6 md:p-8 flex flex-col gap-4 rounded-[32px] shadow-sm border border-gray-100 h-full"
   >
-    <h2 className="text-dark-charcoal text-2xl font-semibold">
-      Refer a Friend
-    </h2>
-    <p className="text-text-secondary text-base leading-relaxed">
-      Join our growing
-      <br />
-      community of active
-      <br />
-      members.
-    </p>
+    <div className="flex-1">
+      <h2 className="text-slate-800 text-2xl font-semibold mb-2">
+        Let&apos;s work together
+      </h2>
+      <p className="text-slate-500 text-sm leading-relaxed">
+        Besoin d&apos;un expert pour votre croissance ou votre projet Web3 ?
+      </p>
+    </div>
 
-    <AvatarGroup />
+    {/* Social Proof / Avatars */}
+    <div className="flex items-center gap-3 py-4">
+      <div className="flex -space-x-3">
+        {[1, 2, 3].map((_, i) => (
+          <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-gray-200 overflow-hidden relative">
+            <Image
+              src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 10}`}
+              alt="Client"
+              fill
+              className="object-cover"
+              unoptimized
+            />
+          </div>
+        ))}
+      </div>
+      <div className="text-xs text-slate-400 font-medium">
+        +50 projets livrés
+      </div>
+    </div>
 
     <button
-      className="w-full bg-off-white text-dark-charcoal py-3 px-6 font-medium flex items-center justify-center gap-2 transition-all duration-200 hover:bg-soft-blue hover:text-white focus:outline-none focus:ring-2 focus:ring-soft-blue focus:ring-offset-2 rounded-full shadow-floating mt-auto"
+      className="w-full bg-slate-900 text-white py-4 px-6 font-medium flex items-center justify-center gap-2 transition-all duration-200 hover:bg-blue-600 hover:scale-[1.02] focus:outline-none rounded-2xl shadow-lg mt-auto"
       type="button"
-      aria-label="Invite a friend to join"
     >
-      <Plus className="w-4 h-4" aria-hidden="true" />
-      Invite
+      <Mail className="w-4 h-4" />
+      Me Contacter
     </button>
   </section>
 );
 
-// Main Demo Page
+// Main Page Component
 export default function Home() {
   return (
-    <main className="min-h-screen bg-primary-background p-4 md:p-6">
-      <div className="max-w-6xl mx-auto">
-        {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {/* Row 1: Logo Header (2 cols) + Phone Mockup (1 col) */}
-          <div className="md:col-span-2">
+    <main className="h-screen bg-primary-background p-4 md:p-6 font-sans overflow-hidden">
+      <div className="w-full h-full">
+        {/* Bento Grid Layout - Full screen without scroll */}
+        <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-4 h-full">
+
+          {/* Row 1 */}
+          <div className="md:col-span-2 min-h-0">
             <HeaderSection />
           </div>
-          <div className="md:col-span-1">
-            <PhoneMockup />
+          <div className="md:col-span-1 min-h-0">
+            <DevShowcase />
           </div>
 
-          {/* Row 2: Color Palette + Typography (1 col) | Mountain Stats (1 col) | Referral (1 col) */}
-          <div className="md:col-span-1 flex flex-col gap-4">
-            <ColorPalette />
-            <TypographyShowcase />
+          {/* Row 2 */}
+          <div className="md:col-span-1 flex flex-col gap-4 min-h-0">
+            <SkillPalette />
+            <StackShowcase />
           </div>
-          <div className="md:col-span-1">
-            <MountainStatsCard />
+          <div className="md:col-span-1 min-h-0">
+            <StatsCard />
           </div>
-          <div className="md:col-span-1">
-            <ReferralCard />
+          <div className="md:col-span-1 min-h-0">
+            <ContactCard />
           </div>
         </div>
       </div>
